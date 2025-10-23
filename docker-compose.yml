@@ -1,0 +1,40 @@
+version: "3.9"
+services:
+  db:
+    image: mysql:8
+    container_name: db
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: microdb
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - micro_net
+
+  backend:
+    build: ./backend
+    container_name: backend
+    ports:
+      - "8080:3000"
+    depends_on:
+      - db
+    networks:
+      - micro_net
+
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - micro_net
+
+volumes:
+  db_data:
+
+networks:
+  micro_net:

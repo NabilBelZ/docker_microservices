@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Démo Microservices</title>
+    <style>
+body{font-family:sans-serif;margin:0;padding:0;text-align:center;background:#f4f6f8}
+header{background:#07f;color:#fff;padding:15px}
+main{margin:20px auto;padding:20px;background:#fff;max-width:600px;border-radius:8px}
+pre{background:#222;color:#ddd;padding:10px;overflow-x:auto}
+.loading{color:#777;font-style:italic}
+.error{color:red;font-weight:bold}
+</style>
+  </head>
+  <body>
+    <header><h1>Démo Microservices Docker</h1></header>
+    <main>
+      <h2>Résultat Backend</h2>
+      <div id="result" class="loading">Chargement...</div>
+    </main>
+    <script>
+      fetch("/api")
+        .then((r) => (r.ok ? r.json() : Promise.reject("Erreur réseau")))
+        .then(
+          (d) =>
+            (document.getElementById("result").innerHTML =
+              "<pre>" + JSON.stringify(d, null, 2) + "</pre>")
+        )
+        .catch(
+          (e) =>
+            (document.getElementById("result").innerHTML =
+              '<p class="error">Impossible : ' + e + "</p>")
+        );
+    </script>
+  </body>
+</html>
